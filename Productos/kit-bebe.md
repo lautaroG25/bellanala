@@ -1,0 +1,26 @@
+# Nombre
+Kit Bebé
+
+# Categoria
+Kits
+
+# Resumen
+Toalla con capucha y 2 babitas en un sobre de cristal.
+
+# Imagenes
+imagenes/kit-bebe.png
+imagenes/kit-bebe-2.png
+imagenes/kit-bebe-3.png
+
+# Orden
+12
+
+# Descripcion
+Tiene todo lo que necesita una mamá o un papá para llevar en el bolso y que no falte nada.
+
+Incluye:
+
+- Toalla con capucha
+- 2 babitas
+
+Todo dentro de un sobre de cristal del color que prefieras, para tener siempre todo ordenado.

@@ -1,0 +1,25 @@
+# Nombre
+Set Personal
+
+# Categoria
+Sets
+
+# Resumen
+Porta toallita, porta cepillo y sobre, todo en el mismo diseño.
+
+# Imagenes
+imagenes/set-personal.png
+
+# Orden
+15
+
+# Descripcion
+Ideal para llevar todo lo que necesitás siempre ordenado.
+
+Incluye:
+
+- Porta toallita
+- Porta cepillo
+- Sobre
+
+Todo realizado en el mismo diseño.
