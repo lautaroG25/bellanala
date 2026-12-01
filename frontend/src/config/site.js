@@ -9,6 +9,8 @@ export const SITE = {
   email: 'ariadnabelengonzalez3@gmail.com',
   instagram: '@bellanala__',
   moneda: 'ARS',
+  // Conversión de Google Ads "Clic en WhatsApp" (ID de la etiqueta / etiqueta de conversión).
+  conversionWhatsApp: 'AW-18606498372/eiYACJj5icMdEMTEoqhF',
   productosEnInicio: 8, // cuántos productos se muestran en el inicio antes del botón "ver más"
 }
 

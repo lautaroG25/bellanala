@@ -61,6 +61,12 @@ imagenes/tote-lunar-2.png
 Texto completo en Markdown.
 ```
 
+## Seguimiento de Google Ads
+
+- La etiqueta de Google (`AW-18606498372`) está en `frontend/index.html`.
+- Los botones que abren WhatsApp ("Hacer pedido" y "Pedir cotización") registran la conversión "Clic en WhatsApp" (`src/content/seguimiento.js`). El ID de la conversión está en `src/config/site.js`.
+- En `npm run dev` no se envía nada a Google: solo aparece un aviso en la consola del navegador.
+
 ## Arquitectura atómica (`frontend/src/components`)
 
 | Nivel | Qué hay |

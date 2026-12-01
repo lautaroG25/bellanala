@@ -8,6 +8,7 @@ import Icon from '../atoms/Icon.jsx'
 import Gallery from '../molecules/Gallery.jsx'
 import SizePicker from '../molecules/SizePicker.jsx'
 import { linkChat, mensajeProducto } from '../../content/chat.js'
+import { registrarConversionWhatsApp } from '../../content/seguimiento.js'
 import { SITE } from '../../config/site.js'
 
 // Ficha del producto: imágenes, texto, precio, tallas (si usa) y "Hacer pedido" -> chat con el mensaje listo.
@@ -25,7 +26,12 @@ export default function ProductDetail({ producto, previa = false }) {
           <Price valor={producto.precio} large />
           <Markdown>{producto.descripcion || producto.resumen}</Markdown>
           {usaTallas && <SizePicker tallas={producto.tallas} valor={talla} onChange={setTalla} />}
-          <Button href={linkChat(mensajeProducto(producto.nombre, talla))} color="pink" size="lg">
+          <Button
+            href={linkChat(mensajeProducto(producto.nombre, talla))}
+            color="pink"
+            size="lg"
+            onClick={previa ? undefined : registrarConversionWhatsApp}
+          >
             <Icon name="chat" size={22} /> Hacer pedido
           </Button>
           <p className="text text--muted">

@@ -5,6 +5,7 @@ import Markdown from '../atoms/Markdown.jsx'
 import MediaBlock from '../molecules/MediaBlock.jsx'
 import { getPagina } from '../../content/pageLoader.js'
 import { linkChat, mensajeFactory } from '../../content/chat.js'
+import { registrarConversionWhatsApp } from '../../content/seguimiento.js'
 import { SITE } from '../../config/site.js'
 
 // Imagen a la izquierda, texto a la derecha y, debajo, el botón que abre el chat con la dueña.
@@ -18,7 +19,7 @@ export default function FactorySection() {
           <Markdown>{p.texto}</Markdown>
         </MediaBlock>
         <div className="section__cta">
-          <Button href={linkChat(mensajeFactory())}>
+          <Button href={linkChat(mensajeFactory())} onClick={registrarConversionWhatsApp}>
             <Icon name="chat" size={20} /> {p.boton || `Hablar con ${SITE.duena}`}
           </Button>
         </div>
