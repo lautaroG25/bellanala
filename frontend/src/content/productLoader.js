@@ -19,15 +19,26 @@ const parsePrecio = (t = '') => {
 
 // Convierte el texto de un .md en un producto. "imagenesDe" recibe las rutas escritas en # Imagenes
 // y devuelve las URLs (el editor usa esto para mostrar siempre una imagen de prueba).
+// "1.40 x 1.20 m = 49000" -> { nombre: '1.40 x 1.20 m', precio: 49000 }. Sin "=" la opción no tiene precio propio.
+const parseOpcion = (t) => {
+  const i = t.lastIndexOf('=')
+  return i < 0 ? { nombre: t, precio: null } : { nombre: t.slice(0, i).trim(), precio: parsePrecio(t.slice(i + 1)) }
+}
+
 export function parseProducto(id, raw, imagenesDe = (rutas) => rutas.map((r) => resolverImagen('Productos', r)).filter(Boolean)) {
   const d = parseMd(raw)
+  const opciones = lista(d.tallas ?? d.talla).map(parseOpcion)
+  const conPrecio = opciones.map((o) => o.precio).filter(Boolean)
+  const precioBase = parsePrecio(d.precio)
   return {
     id,
     nombre: d.nombre ?? id,
     categoria: d.categoria ?? '',
     resumen: d.resumen ?? '',
-    precio: parsePrecio(d.precio),
-    tallas: lista(d.tallas ?? d.talla),
+    precio: precioBase ?? (conPrecio.length ? Math.min(...conPrecio) : null),
+    precioDesde: precioBase == null && conPrecio.length > 1, // se muestra "Desde $X"
+    opciones,
+    tallas: opciones.map((o) => o.nombre),
     imagenes: imagenesDe(lineas(d.imagenes ?? d.imagen)),
     orden: Number(d.orden ?? 999),
     descripcion: d.descripcion ?? '',

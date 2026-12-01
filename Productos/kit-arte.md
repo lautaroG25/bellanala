@@ -10,6 +10,9 @@ Sobre con espacios para guardar hojas, lápices y marcadores.
 # Imagenes
 imagenes/kit-arte.png
 
+# Precio
+8500
+
 # Orden
 9
 

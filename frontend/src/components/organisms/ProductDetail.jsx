@@ -15,6 +15,8 @@ import { SITE } from '../../config/site.js'
 export default function ProductDetail({ producto, previa = false }) {
   const [talla, setTalla] = useState('')
   const usaTallas = producto.tallas.length > 0
+  const precios = Object.fromEntries(producto.opciones.map((o) => [o.nombre, o.precio]))
+  const elegido = talla ? precios[talla] : null
   return (
     <article className="detail">
       {!previa && <Link to="/productos" className="detail__back">← Volver al catálogo</Link>}
@@ -23,9 +25,9 @@ export default function ProductDetail({ producto, previa = false }) {
         <div className="detail__info">
           {producto.categoria && <span className="chip">{producto.categoria}</span>}
           <Heading level={1} className="detail__title">{producto.nombre}</Heading>
-          <Price valor={producto.precio} large />
+          <Price valor={elegido ?? producto.precio} desde={elegido == null && producto.precioDesde} large />
           <Markdown>{producto.descripcion || producto.resumen}</Markdown>
-          {usaTallas && <SizePicker tallas={producto.tallas} valor={talla} onChange={setTalla} />}
+          {usaTallas && <SizePicker tallas={producto.tallas} valor={talla} onChange={setTalla} precios={precios} />}
           <Button
             href={linkChat(mensajeProducto(producto.nombre, talla))}
             color="pink"

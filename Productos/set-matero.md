@@ -11,6 +11,9 @@ Yerbera, azucarera y porta mate para tomar mate donde quieras.
 imagenes/set-matero.png
 imagenes/set-matero-2.png
 
+# Precio
+6500
+
 # Orden
 16
 

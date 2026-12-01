@@ -54,7 +54,7 @@ Reglas:
 | `# Precio` | Recomendado | Solo el número (`12500` o `12.500`). Si está vacío se muestra "Consultar precio". |
 | `# Imagenes` | Recomendado | Una ruta por línea, desde `Productos/` (`imagenes/foto.jpg`). La primera es la principal. |
 | `# Categoria` | No | Arma los filtros del catálogo. Escribila siempre igual (`Totebags`, no `Tote bags`). |
-| `# Tallas` | No | Separadas por coma. Si el producto no usa talla, borrá el campo y no aparece el selector. |
+| `# Tallas` | No | Separadas por coma. Si el producto no usa talla, borrá el campo y no aparece el selector. Cada opción puede tener su precio: `1.40 x 1.20 m = 49000, 1.90 x 1.40 m = 59000` (no uses comas dentro del nombre). |
 | `# Orden` | No | Número: el 1 va primero. **Los primeros 8 son los que se ven en el inicio.** |
 | `# Descripcion` | No | Texto completo de la ficha, en Markdown. Si falta se usa el resumen. |
 

@@ -12,6 +12,9 @@ imagenes/kit-bebe.png
 imagenes/kit-bebe-2.png
 imagenes/kit-bebe-3.png
 
+# Precio
+9500
+
 # Orden
 12
 

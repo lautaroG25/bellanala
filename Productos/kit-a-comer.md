@@ -10,6 +10,9 @@ Individual, servilleta y toallita con el personaje favorito.
 # Imagenes
 imagenes/kit-a-comer.png
 
+# Precio
+12500
+
 # Orden
 11
 

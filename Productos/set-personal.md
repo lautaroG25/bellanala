@@ -10,6 +10,9 @@ Porta toallita, porta cepillo y sobre, todo en el mismo diseño.
 # Imagenes
 imagenes/set-personal.png
 
+# Precio
+5000
+
 # Orden
 15
 

@@ -12,6 +12,9 @@ imagenes/manta.png
 imagenes/manta-2.png
 imagenes/manta-3.png
 
+# Tallas
+1.40 x 1.20 m = 49000, 1.90 x 1.40 m = 59000
+
 # Orden
 14
 

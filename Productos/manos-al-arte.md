@@ -10,6 +10,9 @@ Caja con todo lo necesario para pintar el dibujo que quieras.
 # Imagenes
 imagenes/manos-al-arte.png
 
+# Precio
+8000
+
 # Orden
 13
 

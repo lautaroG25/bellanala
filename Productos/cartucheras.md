@@ -12,6 +12,9 @@ imagenes/cartucheras.png
 imagenes/cartucheras-1.png
 imagenes/cartucheras-2.png
 
+# Tallas
+Cartuchera plana = 3000, Cartuchera plegable = 19000
+
 # Orden
 8
 

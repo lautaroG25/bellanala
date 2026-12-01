@@ -10,6 +10,9 @@ Kit para que los niños den sus primeros pasos en la cocina.
 # Imagenes
 imagenes/kit-cocinero.png
 
+# Precio
+8500
+
 # Orden
 10
 

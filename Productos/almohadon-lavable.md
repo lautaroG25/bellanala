@@ -10,6 +10,9 @@ Almohadón para pintar con marcadores lavables, en mochilita de cristal.
 # Imagenes
 imagenes/almohadon-lavable.png
 
+# Precio
+5900
+
 # Orden
 5
 

@@ -10,6 +10,9 @@ Juego de memoria con 10 fichas sublimadas y acolchonadas.
 # Imagenes
 imagenes/memo-test.png
 
+# Precio
+6000
+
 # Orden
 3
 

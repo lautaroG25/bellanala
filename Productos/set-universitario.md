@@ -10,6 +10,9 @@ Dos sobres de distintas medidas para organizar todo para la facultad.
 # Imagenes
 imagenes/set-universitario.png
 
+# Precio
+7500
+
 # Orden
 17
 

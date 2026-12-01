@@ -14,7 +14,7 @@ export default function ProductCard({ producto, indice = 0, sinEnlace = false })
       <div className="pcard__body">
         <h3 className="pcard__name">{producto.nombre}</h3>
         {producto.resumen && <p className="pcard__text">{producto.resumen}</p>}
-        <Price valor={producto.precio} />
+        <Price valor={producto.precio} desde={producto.precioDesde} />
         <Button as="span" color={COLORES[indice % COLORES.length]} size="sm">ver más</Button>
       </div>
     </>

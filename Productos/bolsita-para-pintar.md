@@ -12,6 +12,9 @@ imagenes/bolsita-para-pintar.png
 imagenes/bolsita-para-pintar-2.png
 imagenes/bolsita-para-pintar-3.png
 
+# Precio
+4500
+
 # Orden
 6
 
