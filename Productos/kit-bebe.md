@@ -8,15 +8,15 @@ Kits
 Toalla con capucha y 2 babitas en un sobre de cristal.
 
 # Imagenes
-imagenes/kit-bebe.png
-imagenes/kit-bebe-2.png
-imagenes/kit-bebe-3.png
+imagenes/kit-bebe-1.jpg
+imagenes/kit-bebe-2.jpg
+imagenes/kit-bebe-3.jpg
 
 # Precio
 9500
 
 # Orden
-12
+3
 
 # Descripcion
 Tiene todo lo que necesita una mamá o un papá para llevar en el bolso y que no falte nada.
