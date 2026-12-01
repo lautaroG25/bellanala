@@ -3,6 +3,8 @@ import Button from '../atoms/Button.jsx'
 import Icon from '../atoms/Icon.jsx'
 import Markdown from '../atoms/Markdown.jsx'
 import MediaBlock from '../molecules/MediaBlock.jsx'
+import BrandLogos from '../molecules/BrandLogos.jsx'
+import { getMarcas } from '../../content/marcas.js'
 import { getPagina } from '../../content/pageLoader.js'
 import { linkChat, mensajeFactory } from '../../content/chat.js'
 import { registrarConversionWhatsApp } from '../../content/seguimiento.js'
@@ -23,6 +25,7 @@ export default function FactorySection() {
             <Icon name="chat" size={20} /> {p.boton || `Hablar con ${SITE.duena}`}
           </Button>
         </div>
+        <BrandLogos titulo="Marcas que ya confiaron en nosotros" marcas={getMarcas()} />
       </div>
     </section>
   )

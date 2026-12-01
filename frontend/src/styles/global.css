@@ -150,3 +150,29 @@ button { font-family: inherit; }
 .editor__card { max-width: 240px; margin-bottom: 1.75rem; }
 @container (max-width: 560px) { .editor__preview .detail__grid { grid-template-columns: 1fr; } }
 @media (max-width: 900px) { .editor__cols { grid-template-columns: 1fr; } }
+
+/* Marcas que ya confiaron en nosotros: carrusel infinito con bordes difuminados */
+.brands { margin-top: 3.5rem; text-align: center; }
+.brands__title { margin-bottom: 1.5rem; }
+.brands__marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+.brands__track {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; width: max-content;
+  animation: brands-scroll 40s linear infinite;
+}
+.brands__marquee:hover .brands__track { animation-play-state: paused; }
+.brands__item {
+  flex: none; width: 170px; height: 100px; margin-right: 1rem; padding: .75rem;
+  display: flex; align-items: center; justify-content: center;
+  background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 14px; overflow: hidden;
+}
+.brands__img { max-width: 100%; max-height: 100%; object-fit: contain; }
+@keyframes brands-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .brands__marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .brands__track { animation: none; }
+}
