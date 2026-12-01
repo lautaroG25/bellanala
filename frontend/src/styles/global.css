@@ -32,10 +32,19 @@ button { font-family: inherit; }
 .markdown ul { list-style: disc; padding-left: 1.25rem; margin: 0 0 1rem; }
 
 /* ---------- Header ---------- */
-.header { background: var(--white); text-align: center; padding: 1.25rem 1rem .5rem; }
+.header { background: var(--white); text-align: center; padding: 1.25rem 1rem .25rem; }
 .logo { display: inline-flex; align-items: center; gap: .3em; font-family: var(--font-title); font-weight: 700; font-size: clamp(2.6rem, 7vw, 4rem); line-height: 1.1; color: var(--title); }
 .logo__img { height: 1.1em; width: auto; flex-shrink: 0; } /* misma altura que el texto */
-.nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .5rem; margin-top: .5rem; }
+.logo--compact { font-size: 1.6rem; }
+
+/* Barra fija con el menú */
+.topbar { position: sticky; top: 0; z-index: 40; background: var(--white); padding: .35rem 1rem .5rem; transition: box-shadow .2s; }
+.topbar--scrolled { box-shadow: 0 4px 14px rgba(63, 83, 121, .14); }
+.topbar__inner { position: relative; display: flex; align-items: center; justify-content: center; max-width: 1100px; margin: 0 auto; }
+.topbar__logo { position: absolute; left: 0; top: 50%; transform: translateY(-50%); opacity: 0; pointer-events: none; transition: opacity .25s; }
+.topbar--scrolled .topbar__logo { opacity: 1; pointer-events: auto; }
+.topbar__toggle { display: none; }
+.nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .5rem; }
 .nav-item { display: inline-block; padding: .45rem .95rem; border-radius: 999px; font-weight: 800; color: var(--ink); }
 .nav-item:hover { background: var(--blue-soft); }
 .nav-item--active { background: var(--blue); }
@@ -49,7 +58,7 @@ button { font-family: inherit; }
 .thumb__circle--pink { background: var(--pink); } .thumb__circle--blue { background: var(--blue); }
 .thumb__circle--yellow { background: var(--yellow); } .thumb__circle--mint { background: var(--mint); }
 .thumb:hover .thumb__circle { box-shadow: var(--shadow); }
-@media (max-width: 700px) { .dropdown__panel { display: none; } }
+@media (max-width: 860px) { .dropdown__panel { display: none; } }
 
 /* ---------- Botones ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border: 0; border-radius: 999px; font-weight: 800; color: var(--ink); cursor: pointer; box-shadow: var(--shadow); transition: transform .12s, box-shadow .12s; }
@@ -175,4 +184,46 @@ button { font-family: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .brands__marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
   .brands__track { animation: none; }
+}
+
+
+/* Que la barra fija no tape el título al saltar a una sección */
+section[id] { scroll-margin-top: 4.5rem; }
+
+/* Celular: logo a la izquierda y menú hamburguesa a la derecha */
+@media (max-width: 860px) {
+  .header { display: none; }
+  .topbar { padding: .4rem 1rem; box-shadow: 0 2px 10px rgba(63, 83, 121, .12); }
+  .topbar__inner { justify-content: space-between; }
+  .topbar__logo { position: static; transform: none; opacity: 1; pointer-events: auto; }
+  .logo--compact { font-size: 1.7rem; }
+  .topbar__toggle { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 14px; background: var(--blue-soft); cursor: pointer; }
+  .topbar__bars, .topbar__bars::before, .topbar__bars::after { display: block; width: 22px; height: 3px; border-radius: 2px; background: var(--ink); transition: transform .2s, background .2s; }
+  .topbar__bars { position: relative; }
+  .topbar__bars::before, .topbar__bars::after { content: ""; position: absolute; left: 0; }
+  .topbar__bars::before { top: -7px; }
+  .topbar__bars::after { top: 7px; }
+  .topbar__toggle[aria-expanded="true"] .topbar__bars { background: transparent; }
+  .topbar__toggle[aria-expanded="true"] .topbar__bars::before { top: 0; transform: rotate(45deg); }
+  .topbar__toggle[aria-expanded="true"] .topbar__bars::after { top: 0; transform: rotate(-45deg); }
+  .nav { display: none; position: absolute; top: calc(100% + .5rem); left: -1rem; right: -1rem; flex-direction: column; flex-wrap: nowrap; gap: .25rem; padding: .75rem 1rem 1rem; background: var(--white); box-shadow: 0 14px 24px rgba(63, 83, 121, .18); border-radius: 0 0 18px 18px; }
+  .nav--open { display: flex; }
+  .nav .nav-item { display: block; padding: .75rem 1rem; border-radius: 14px; font-size: 1.05rem; }
+  .dropdown { width: 100%; }
+  section[id] { scroll-margin-top: 4rem; }
+}
+
+/* Botón flotante de WhatsApp: solo en celular */
+.wa-float { display: none; }
+@media (max-width: 860px) {
+  .wa-float { display: flex; position: fixed; right: 1rem; bottom: 1rem; z-index: 45; width: 58px; height: 58px; border-radius: 50%; align-items: center; justify-content: center; background: #25d366; color: #fff; box-shadow: 0 6px 16px rgba(0, 0, 0, .28); }
+  .wa-float:active { transform: scale(.95); }
+}
+
+/* Inicio en celular: solo los primeros 4 productos (el catálogo sigue mostrando todos) */
+@media (max-width: 860px) {
+  .grid--inicio > li:nth-child(n + 5) { display: none; }
+  .grid--inicio { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+  .grid--inicio .pcard__text { display: none; }
+  .grid--inicio .pcard__name { font-size: 1rem; }
 }

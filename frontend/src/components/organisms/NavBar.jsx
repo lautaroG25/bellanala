@@ -3,10 +3,10 @@ import NavItem from '../molecules/NavItem.jsx'
 import NavDropdown from '../molecules/NavDropdown.jsx'
 import { getProductos } from '../../content/productLoader.js'
 
-export default function NavBar() {
+export default function NavBar({ abierto = false }) {
   const { pathname } = useLocation()
   return (
-    <nav className="nav" aria-label="Principal">
+    <nav id="menu-principal" className={`nav ${abierto ? 'nav--open' : ''}`.trim()} aria-label="Principal">
       <NavItem to="/" activo={pathname === '/'}>Inicio</NavItem>
       <NavDropdown
         etiqueta="Productos"
