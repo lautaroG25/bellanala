@@ -1,17 +1,9 @@
 import HeroPanel from '../molecules/HeroPanel.jsx'
 
-// Inicio: dos secciones en horizontal, cada una con su color.
+// Inicio: dos secciones en horizontal, cada una con su color. Factory a la izquierda (arriba en celular) y Productos a la derecha.
 export default function HeroSplit() {
   return (
     <section className="hero" aria-label="Secciones principales">
-      <HeroPanel
-        color="pink"
-        titulo="Productos"
-        to="/productos"
-        botonColor="yellow"
-        destacado="Mirá nuestro variado catálogo"
-        detalles={['Si no está lo que buscás, contactanos y lo diseñamos juntos.']}
-      />
       <HeroPanel
         color="blue"
         titulo="Bellanala Factory"
@@ -22,6 +14,14 @@ export default function HeroSplit() {
           'Accesorios de tela y sublimación por mayor y a pedido.',
           'Ideal para emprendimientos, empresas y regalos.',
         ]}
+      />
+      <HeroPanel
+        color="pink"
+        titulo="Productos"
+        to="/productos"
+        botonColor="yellow"
+        destacado="Mirá nuestro variado catálogo"
+        detalles={['Si no está lo que buscás, contactanos y lo diseñamos juntos.']}
       />
     </section>
   )
