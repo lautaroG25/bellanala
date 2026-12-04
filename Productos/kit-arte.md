@@ -14,7 +14,7 @@ imagenes/kit-arte.png
 8500
 
 # Orden
-9
+16
 
 # Descripcion
 Ideal para llevar todo lo necesario para pintar donde quieras.

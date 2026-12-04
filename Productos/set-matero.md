@@ -8,14 +8,15 @@ Sets
 Yerbera, azucarera y porta mate para tomar mate donde quieras.
 
 # Imagenes
-imagenes/set-matero.png
-imagenes/set-matero-2.png
+imagenes/set-matero-playa.jpg
+imagenes/set-matero.jpg
+imagenes/set-matero-2.jpg
 
 # Precio
 6500
 
 # Orden
-16
+6
 
 # Descripcion
 Tiene todo lo que necesitás para tomar mate donde quieras, de una forma muy canchera y ordenada.
