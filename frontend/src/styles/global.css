@@ -332,3 +332,10 @@ section[id] { scroll-margin-top: 4.5rem; }
 
 /* Todos los títulos en el azul oscuro */
 .pcard__name, .pcard--pedido .pcard__name, .pcard--pedido .pcard__name a, .factory__como, .factory__paso-titulo, .detail__title { color: var(--heading); }
+
+/* Todas las fotos de producto con el mismo tamaño: cuadradas y recortadas al centro, sin importar la forma original */
+.pcard__img { overflow: hidden; }
+.pcard__img img, .pcard__ph { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: center; }
+.gallery__main { aspect-ratio: 1 / 1; height: auto; object-fit: cover; object-position: center; }
+.gallery__thumb { flex: none; }
+.gallery__thumb img, .thumb__circle img { object-fit: cover; object-position: center; }
