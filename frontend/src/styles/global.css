@@ -8,6 +8,7 @@
   --mint: #c3e6cd;
   --ink: #3f5379;
   --title: #7fa0cc;
+  --heading: #2f4267; /* azul oscuro de todos los títulos */
   --text: #3a3f4b;
   --muted: #6b7385;
   --white: #fff;
@@ -25,7 +26,7 @@ button { font-family: inherit; }
 :focus-visible { outline: 3px solid var(--title); outline-offset: 2px; }
 
 .container { max-width: 1100px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem); }
-.heading { margin: 0 0 .5rem; line-height: 1.15; font-family: var(--font-title); color: var(--title); }
+.heading { margin: 0 0 .5rem; line-height: 1.15; font-family: var(--font-title); color: var(--heading); }
 .text { margin: 0 0 1rem; }
 .text--muted { color: var(--muted); font-size: .95rem; }
 .markdown p { margin: 0 0 1rem; }
@@ -71,15 +72,15 @@ button { font-family: inherit; }
 .btn .icon { color: var(--ink); }
 
 /* ---------- Inicio: dos secciones en horizontal ---------- */
-.hero { display: grid; grid-template-columns: 1fr 1fr; }
-.hero__panel { display: flex; flex-direction: column; align-items: center; padding: 2rem clamp(1rem, 4vw, 2.5rem) 2.5rem; text-align: center; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; background: var(--white); padding: 2.5rem max(1.25rem, calc((100% - 1120px) / 2)); }
+.hero__panel { border-radius: 24px; display: flex; flex-direction: column; align-items: center; padding: 2rem clamp(1rem, 4vw, 2.5rem) 2.5rem; text-align: center; }
 .hero__content { flex: 1; margin-bottom: 1.5rem; } /* empuja el botón al fondo de la sección, a la misma altura en las dos */
 .hero__panel--pink { background: var(--pink-soft); }
 .hero__panel--blue { background: var(--blue-soft); }
 .hero__title { font-size: clamp(1.5rem, 3.5vw, 2.2rem); }
 .hero__lead { margin: 1rem auto .75rem; max-width: 22ch; font-family: var(--font-title); font-weight: 600; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.2; color: var(--ink); }
 .hero__text { margin: 0 auto .5rem; max-width: 36ch; color: var(--text); }
-@media (max-width: 600px) { .hero { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .hero { grid-template-columns: 1fr; gap: 1rem; padding-block: 1.5rem; } }
 
 /* ---------- Secciones ---------- */
 .section { padding: clamp(2rem, 6vw, 3.5rem) 0; scroll-margin-top: 1rem; }
@@ -136,7 +137,7 @@ button { font-family: inherit; }
 .notfound { text-align: center; }
 .footer { background: var(--ink); color: #fff; text-align: center; padding: 1.5rem 1rem; font-size: .9rem; }
 .footer p { margin: 0; }
-.footer__contact { margin-bottom: .4rem !important; }
+
 .footer a { text-decoration: underline; text-underline-offset: 3px; }
 .markdown ol { padding-left: 1.25rem; margin: 0 0 1rem; }
 .markdown a { color: var(--ink); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
@@ -230,3 +231,104 @@ section[id] { scroll-margin-top: 4.5rem; }
 
 /* Subtítulo bajo el título de una sección */
 .section__subtitle { margin: -.25rem 0 1.75rem; text-align: center; font-family: var(--font-title); font-weight: 600; font-size: clamp(1.15rem, 2.6vw, 1.5rem); color: var(--ink); }
+
+/* Portada: mensaje principal + foto */
+.btn--dark { background: #2f4267; color: #fff; }
+.btn--white { background: #fff; color: #2f4267; }
+.portada { background: var(--blue-soft); padding: 3.5rem 1.25rem; }
+.portada__inner { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 2.5rem; align-items: center; }
+.portada__texto { flex: 1 1 320px; display: flex; flex-direction: column; gap: 1.25rem; }
+.portada__titulo { margin: 0; line-height: 1.1; font-size: clamp(2.75rem, 7vw, 4.75rem); }
+.portada__lead { margin: 0; font-size: 1.3rem; color: var(--text); }
+.portada__botones { display: flex; flex-wrap: wrap; gap: .75rem; }
+.portada__botones .btn { min-height: 48px; padding: 0 1.6rem; font-size: 1rem; }
+.portada__foto { flex: 1 1 320px; }
+.portada__foto img { width: 100%; min-height: 320px; max-height: 520px; object-fit: cover; border-radius: 24px; box-shadow: var(--shadow); }
+@media (max-width: 860px) { .portada { padding: 2rem 1.25rem; } .portada__lead { font-size: 1.1rem; } }
+
+/* Recuadros de Factory y Productos: texto a la izquierda y botón blanco al pie */
+.hero__panel { align-items: flex-start; padding: 2rem; text-align: left; }
+.hero__content { display: flex; flex-direction: column; gap: .85rem; margin-bottom: 1.25rem; }
+.hero__title { margin: 0; line-height: 1.1; font-size: 2rem; }
+.hero__lead { margin: 0; max-width: none; font-size: 1.35rem; }
+.hero__text { margin: 0; max-width: none; }
+.hero__panel .btn { min-height: 48px; padding: 0 1.6rem; }
+
+/* Encabezado: logo a la izquierda, menú a la derecha */
+.topbar { padding: .6rem 1.25rem; border-bottom: 1px solid rgba(63, 83, 121, .1); }
+.topbar__inner { justify-content: space-between; flex-wrap: wrap; gap: .75rem; max-width: 1120px; }
+.topbar__logo { display: none; }
+.logo--compact { font-size: 2rem; }
+.nav { gap: .25rem 1.25rem; align-items: center; justify-content: flex-end; }
+.nav-item { padding: .75rem .1rem; border-radius: 0; background: none; border-bottom: 3px solid transparent; }
+.nav-item:hover { background: none; color: var(--title); }
+.nav-item--active { background: none; border-bottom-color: var(--blue); }
+.nav > .btn { min-height: 48px; padding: 0 1.6rem; font-size: 1rem; }
+@media (max-width: 860px) {
+  .nav .btn { margin-top: .5rem; }
+  .nav-item { padding: .75rem 1rem; border-bottom: 0; border-radius: 14px; }
+  .nav-item--active { background: var(--blue); }
+  .nav-item:hover { background: var(--blue-soft); }
+}
+
+/* Franja de aviso arriba de todo */
+.aviso { background: #2f4267; color: #fff; text-align: center; padding: .65rem 1.25rem; font-weight: 600; }
+
+/* "Listos para el verano": título a la izquierda y tarjetas blancas con botón "Hacer pedido" */
+.section__title--izq { text-align: left; font-size: clamp(2rem, 5vw, 2.75rem); margin-bottom: 1.75rem; }
+.grid--inicio { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; }
+.pcard--pedido { background: var(--white); border-radius: 24px; padding: .9rem; display: flex; flex-direction: column; gap: .5rem; height: 100%; box-shadow: none; }
+.pcard--pedido:hover { transform: none; }
+.pcard--pedido .pcard__img { display: block; border-radius: 20px; overflow: hidden; background: var(--blue-soft); }
+.pcard--pedido .pcard__name { margin: .25rem 0 0; font-family: var(--font-title); font-size: 1.4rem; line-height: 1.1; color: var(--text); }
+.pcard--pedido .pcard__text { margin: 0; font-size: .95rem; color: var(--text); }
+.pcard--pedido .price { font-size: 1.25rem; font-weight: 800; }
+.pcard--pedido .btn { margin-top: auto; align-self: flex-start; min-height: 48px; padding: 0 1.6rem; }
+@media (max-width: 860px) {
+  .grid--inicio { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+  .pcard--pedido { padding: .6rem; }
+  .pcard--pedido .pcard__name { font-size: 1.05rem; }
+  .pcard--pedido .btn { padding: 0 1rem; min-height: 44px; font-size: .95rem; }
+}
+
+/* Bellanala Factory (celeste) y Marcas (blanco) */
+.factory { background: var(--blue-soft); padding: 4rem 1.25rem; }
+.factory__inner { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+.factory__titulo { margin: 0; line-height: 1.1; font-size: clamp(2rem, 5vw, 2.75rem); }
+.factory__subtitulo { margin: -.75rem 0 0; font-family: var(--font-title); font-weight: 600; font-size: clamp(1.15rem, 2.6vw, 1.5rem); color: var(--ink); }
+.factory__intro { font-size: 1.2rem; }
+.factory__intro .markdown p, .factory__nota .markdown p { margin: 0; }
+.factory__como { margin: .5rem 0 -.5rem; font-size: 1.15rem; color: var(--ink); }
+.factory__pasos { list-style: none; margin: 0; padding: 0; align-self: stretch; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; }
+.factory__paso { background: var(--white); border-radius: 20px; padding: 1.4rem; }
+.factory__paso p { margin: 0; }
+.factory__num { display: block; font-family: var(--font-title); font-size: 2.1rem; line-height: 1.1; color: var(--heading); }
+.factory__paso-titulo { margin: .5rem 0; font-size: 1.2rem; color: var(--ink); }
+.factory__nota { max-width: 760px; }
+.marcas { background: var(--white); padding: 3.5rem 1.25rem; }
+.marcas__inner { max-width: 1120px; margin: 0 auto; text-align: center; }
+.marcas__titulo { margin: 0 0 1.5rem; line-height: 1.1; font-size: clamp(1.7rem, 4vw, 2.1rem); }
+.marcas .brands { margin-top: 0; }
+@media (max-width: 860px) { .factory { padding: 2.5rem 1.25rem; } .marcas { padding: 2.25rem 1.25rem; } }
+
+/* Cierre con contacto (azul oscuro) */
+.footer { background: #2f4267; color: #fff; padding: 2rem 1.25rem; font-size: .9rem; }
+.footer__inner { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: .75rem; text-align: center; }
+.footer__titulo { margin: 0; line-height: 1.1; font-size: clamp(1.3rem, 3.5vw, 1.75rem); color: #fff; }
+.footer__contact { margin: 0; line-height: 1.55; }
+.footer__copy { margin: .25rem 0 0; font-size: .8rem; opacity: .75; }
+.footer .btn { min-height: 42px; padding: 0 1.4rem; font-size: .95rem; }
+.footer .btn { color: #2f4267; text-decoration: none; }
+
+/* Decoración navideña del logo */
+.logo--navidad { padding-top: .35em; }
+.logo__text { position: relative; }
+.logo__luces { position: absolute; left: -.05em; right: -.05em; top: -.3em; height: .5em; display: flex; justify-content: space-between; border-top: 2px solid #4a6b4f; border-radius: 50% 50% 0 0 / 100% 100% 0 0; pointer-events: none; }
+.logo__luces i { display: block; width: .16em; height: .22em; margin-top: -.02em; border-radius: 50% 50% 55% 55%; background: var(--c); box-shadow: 0 0 .35em var(--c); animation: luz-titila 1.6s ease-in-out infinite; animation-delay: var(--d); }
+.logo__luces i:nth-child(even) { margin-top: .1em; }
+.logo__arbol { height: 1.15em; width: auto; flex-shrink: 0; margin-left: -.05em; align-self: flex-end; }
+@keyframes luz-titila { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .logo__luces i { animation: none; } }
+
+/* Todos los títulos en el azul oscuro */
+.pcard__name, .pcard--pedido .pcard__name, .pcard--pedido .pcard__name a, .factory__como, .factory__paso-titulo, .detail__title { color: var(--heading); }

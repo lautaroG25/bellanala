@@ -1,7 +1,10 @@
 import { useLocation } from 'react-router-dom'
 import NavItem from '../molecules/NavItem.jsx'
 import NavDropdown from '../molecules/NavDropdown.jsx'
+import Button from '../atoms/Button.jsx'
 import { getProductos } from '../../content/productLoader.js'
+import { linkChat, mensajeCotizacion } from '../../content/chat.js'
+import { registrarConversionWhatsApp } from '../../content/seguimiento.js'
 
 export default function NavBar({ abierto = false }) {
   const { pathname } = useLocation()
@@ -16,6 +19,9 @@ export default function NavBar({ abierto = false }) {
       />
       <NavItem to="/#factory">Bellanala Factory</NavItem>
       <NavItem to="/#quienes-somos">¿Quiénes somos?</NavItem>
+      <Button href={linkChat(mensajeCotizacion())} color="yellow" onClick={registrarConversionWhatsApp}>
+        Escribinos
+      </Button>
     </nav>
   )
 }

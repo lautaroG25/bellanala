@@ -7,8 +7,9 @@ export default function HeroSplit() {
       <HeroPanel
         color="blue"
         titulo="Bellanala Factory"
+        boton="Ver cómo comprar"
         to="/#factory"
-        botonColor="pink"
+        botonColor="white"
         destacado="Si no lo tenemos, lo diseñamos"
         detalles={[
           'Accesorios de tela y sublimación por mayor y a pedido.',
@@ -18,8 +19,9 @@ export default function HeroSplit() {
       <HeroPanel
         color="pink"
         titulo="Productos"
+        boton="Ver productos"
         to="/productos"
-        botonColor="yellow"
+        botonColor="white"
         destacado="Mirá nuestro variado catálogo"
         detalles={['Si no está lo que buscás, contactanos y lo diseñamos juntos.']}
       />

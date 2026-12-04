@@ -16,7 +16,7 @@ imagenes/set-matero-2.jpg
 6500
 
 # Orden
-6
+2
 
 # Descripcion
 Tiene todo lo que necesitás para tomar mate donde quieras, de una forma muy canchera y ordenada.

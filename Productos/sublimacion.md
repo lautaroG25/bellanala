@@ -8,15 +8,16 @@ Sublimación
 Sublimamos el logo, imagen o frase que quieras en la prenda que elijas.
 
 # Imagenes
-imagenes/remeras-sublimadas-1.jpg
 imagenes/remeras-sublimadas-2.jpg
+imagenes/remeras-sublimadas-3.jpg
+imagenes/remeras-sublimadas-1.jpg
 imagenes/sublimacion-2.jpg
 imagenes/sublimacion-3.jpg
 imagenes/sublimacion-4.jpg
 imagenes/sublimacion-5.jpg
 
 # Orden
-2
+4
 
 # Descripcion
 Sublimamos el logo, imagen, frase o lo que quieras en la prenda que elijas: remeras, bolsas de tela, camperas, souvenirs y tazas.

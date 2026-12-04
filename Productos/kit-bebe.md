@@ -16,7 +16,7 @@ imagenes/kit-bebe-3.jpg
 9500
 
 # Orden
-3
+5
 
 # Descripcion
 Tiene todo lo que necesita una mamá o un papá para llevar en el bolso y que no falte nada.

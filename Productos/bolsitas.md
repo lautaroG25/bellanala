@@ -14,7 +14,7 @@ imagenes/bolsitas-3.png
 imagenes/bolsitas-4.png
 
 # Orden
-5
+6
 
 # Descripcion
 Telas disponibles:

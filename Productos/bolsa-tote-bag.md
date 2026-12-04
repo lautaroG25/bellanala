@@ -14,7 +14,7 @@ Bolsa de tela en lienzo crudo o gabardina, lista para sublimar.
 imagenes/totebag.png
 
 # Orden
-1
+3
 
 # Descripcion
 Telas disponibles:

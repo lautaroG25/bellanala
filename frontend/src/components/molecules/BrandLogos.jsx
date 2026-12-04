@@ -8,7 +8,7 @@ export default function BrandLogos({ titulo, marcas }) {
   const base = marcas.length < 6 ? [...marcas, ...marcas] : marcas
   return (
     <div className="brands">
-      <Heading level={3} className="brands__title">{titulo}</Heading>
+      {titulo && <Heading level={3} className="brands__title">{titulo}</Heading>}
       <div className="brands__marquee">
         <ul className="brands__track">
           {[0, 1].flatMap((copia) =>
