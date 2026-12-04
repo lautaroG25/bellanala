@@ -1,9 +1,9 @@
 // Formato de los .md (cada campo es un encabezado de nivel 1 solo en su línea):
 //   Productos:  # Nombre / # Categoria / # Resumen / # Precio / # Tallas / # Imagenes / # Orden / # Descripcion
-//   Páginas:    # Titulo / # Imagen / # Boton / # Texto
+//   Páginas:    # Titulo / # Subtitulo (opcional) / # Imagen / # Boton / # Texto
 // Cada campo dura hasta el siguiente encabezado. Dentro de "Descripcion" o "Texto" no uses un "#" solo.
 const CLAVES =
-  'Nombre|Categor[ií]a|Resumen|Precio|Tallas?|Im[aá]gen(?:es)?|Orden|Descripci[oó]n|T[ií]tulo|Bot[oó]n|Texto'
+  'Nombre|Categor[ií]a|Resumen|Precio|Tallas?|Im[aá]gen(?:es)?|Orden|Descripci[oó]n|T[ií]tulo|Subt[ií]tulo|Bot[oó]n|Texto'
 const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
 export function parseMd(raw) {

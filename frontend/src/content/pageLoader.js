@@ -13,6 +13,7 @@ export function getPagina(nombre) {
   const d = clave ? parseMd(archivos[clave]) : {}
   return {
     titulo: d.titulo ?? '',
+    subtitulo: d.subtitulo ?? '',
     texto: d.texto ?? '',
     boton: d.boton ?? '',
     imagen: resolverImagen('Paginas', d.imagen),

@@ -17,6 +17,7 @@ export default function FactorySection() {
     <section id="factory" className="section section--white">
       <div className="container">
         <Heading level={2} className="section__title">{p.titulo || 'Bellanala Factory'}</Heading>
+        {p.subtitulo && <p className="section__subtitle">{p.subtitulo}</p>}
         <MediaBlock imagen={p.imagen} alt={p.titulo}>
           <Markdown>{p.texto}</Markdown>
         </MediaBlock>

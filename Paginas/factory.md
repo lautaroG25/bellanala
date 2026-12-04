@@ -1,6 +1,9 @@
 # Titulo
 Bellanala Factory
 
+# Subtitulo
+¿Tenés algo en mente? Contanos y te lo armamos
+
 # Imagen
 imagenes/cajas-bellanala.jpg
 
