@@ -16,7 +16,7 @@ imagenes/bolsita-para-pintar-3.png
 4500
 
 # Orden
-6
+19
 
 # Descripcion
 Esta bolsita de cristal contiene **8 muñequitos para pintar** y marcadores lavables.

@@ -14,7 +14,7 @@ imagenes/almohadon-lavable.png
 5900
 
 # Orden
-5
+6
 
 # Descripcion
 Almohadón de 23 x 17 cm (aproximado).

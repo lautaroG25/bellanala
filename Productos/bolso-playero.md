@@ -11,13 +11,9 @@ Bolso playero con porta mate, yerbera y azucarera haciendo juego.
 10000
 
 # Imagenes
-imagenes/bolso-playero.png
-imagenes/bolso-playero-2.png
-imagenes/bolso-playero-3.png
-imagenes/bolso-playero-4.png
-imagenes/bolso-playero-5.png
-imagenes/bolso-playero-6.png
-imagenes/bolso-playero-7.png
+imagenes/bolso-playero-1.jpg
+imagenes/bolso-playero-2.jpg
+imagenes/bolso-playero-3.jpg
 
 # Orden
 4
