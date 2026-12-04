@@ -8,7 +8,7 @@ export default function HeroSplit() {
         color="blue"
         titulo="Bellanala Factory"
         boton="Ver cómo comprar"
-        to="/#factory"
+        to="/#categorias"
         botonColor="white"
         destacado="Si no lo tenemos, lo diseñamos"
         detalles={[

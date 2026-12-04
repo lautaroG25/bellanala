@@ -12,6 +12,9 @@ Bolsa de tela en lienzo crudo o gabardina, lista para sublimar.
 
 # Imagenes
 imagenes/totebag.png
+imagenes/tote-bag-sublimadas.jpg
+imagenes/tote-bag-negra-disenos.jpg
+imagenes/tote-bag-cositas-de-mama.jpg
 
 # Orden
 3

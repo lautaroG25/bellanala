@@ -11,10 +11,10 @@ Sublimamos el logo, imagen o frase que quieras en la prenda que elijas.
 imagenes/remeras-sublimadas-2.jpg
 imagenes/remeras-sublimadas-3.jpg
 imagenes/remeras-sublimadas-1.jpg
-imagenes/sublimacion-2.jpg
+imagenes/tote-bag-sublimadas.jpg
+imagenes/remeras-sublimadas-4.jpg
+imagenes/remeras-sublimadas-5.jpg
 imagenes/sublimacion-3.jpg
-imagenes/sublimacion-4.jpg
-imagenes/sublimacion-5.jpg
 
 # Orden
 4

@@ -17,7 +17,7 @@ export default function NavBar({ abierto = false }) {
         activo={pathname.startsWith('/productos')}
         productos={getProductos().slice(0, 4)}
       />
-      <NavItem to="/#factory">Bellanala Factory</NavItem>
+      <NavItem to="/#categorias">Bellanala Factory</NavItem>
       <NavItem to="/#quienes-somos">¿Quiénes somos?</NavItem>
       <Button href={linkChat(mensajeCotizacion())} color="yellow" onClick={registrarConversionWhatsApp}>
         Escribinos

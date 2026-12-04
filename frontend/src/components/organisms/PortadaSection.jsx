@@ -18,7 +18,7 @@ export default function PortadaSection() {
             Si no lo tenemos, lo diseñamos. Tote bags, sets materos, remeras y kits personalizados, por mayor y a pedido.
           </p>
           <div className="portada__botones">
-            <Button to="/#factory" color="dark" size="lg">Quiero para mi empresa</Button>
+            <Button to="/#categorias" color="dark" size="lg">Quiero para mi empresa</Button>
             <Button to="/#productos" color="white" size="lg">Quiero para mí o regalar</Button>
           </div>
         </div>
