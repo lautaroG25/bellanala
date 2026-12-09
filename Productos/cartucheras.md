@@ -16,7 +16,7 @@ imagenes/cartucheras-2.png
 Cartuchera plana = 3000, Cartuchera plegable = 19000
 
 # Orden
-8
+12
 
 # Descripcion
 - **Cartuchera universitaria:** tamaño universal de 20 x 5 cm por 5 cm de ancho.

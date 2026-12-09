@@ -14,7 +14,7 @@ imagenes/kit-cocinero.png
 8500
 
 # Orden
-10
+13
 
 # Descripcion
 Ideal para que los niños inicien sus primeros pasos en la cocina.

@@ -14,7 +14,7 @@ imagenes/set-personal.png
 5000
 
 # Orden
-15
+18
 
 # Descripcion
 Ideal para llevar todo lo que necesitás siempre ordenado.

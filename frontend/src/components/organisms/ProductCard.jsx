@@ -3,12 +3,10 @@ import Image from '../atoms/Image.jsx'
 import Price from '../atoms/Price.jsx'
 import Button from '../atoms/Button.jsx'
 import { COLORES } from '../../config/site.js'
-import { linkChat, mensajeProducto } from '../../content/chat.js'
-import { registrarConversionWhatsApp } from '../../content/seguimiento.js'
 
 // Toda la tarjeta es un enlace a la ficha del producto ("sinEnlace" la deja como vista previa).
 export default function ProductCard({ producto, indice = 0, sinEnlace = false, pedido = false }) {
-  // Variante con botón "Hacer pedido": foto y nombre llevan a la ficha y el botón abre el chat de WhatsApp.
+  // Variante del inicio: foto, nombre y botón "Ver más" llevan a la ficha del producto.
   if (pedido) {
     const ficha = `/productos/${producto.id}`
     return (
@@ -19,9 +17,7 @@ export default function ProductCard({ producto, indice = 0, sinEnlace = false, p
         <h3 className="pcard__name"><Link to={ficha}>{producto.nombre}</Link></h3>
         {producto.resumen && <p className="pcard__text">{producto.resumen}</p>}
         <Price valor={producto.precio} desde={producto.precioDesde} />
-        <Button href={linkChat(mensajeProducto(producto.nombre))} color="pink" onClick={registrarConversionWhatsApp}>
-          Hacer pedido
-        </Button>
+        <Button to={ficha} color="pink">Ver más</Button>
       </article>
     )
   }

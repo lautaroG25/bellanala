@@ -17,7 +17,7 @@ imagenes/tote-bag-negra-disenos.jpg
 imagenes/tote-bag-cositas-de-mama.jpg
 
 # Orden
-3
+8
 
 # Descripcion
 Telas disponibles:

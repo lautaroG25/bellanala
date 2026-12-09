@@ -14,7 +14,7 @@ imagenes/memo-test.png
 6000
 
 # Orden
-12
+15
 
 # Descripcion
 Incluye **10 fichas** sublimadas y acolchonadas. Cada ficha mide 8 x 5 cm.

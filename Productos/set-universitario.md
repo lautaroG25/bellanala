@@ -14,7 +14,7 @@ imagenes/set-universitario.png
 7500
 
 # Orden
-17
+20
 
 # Descripcion
 Ideal para llevar todo a la facultad y tenerlo siempre organizado dentro de la cartera o mochila.

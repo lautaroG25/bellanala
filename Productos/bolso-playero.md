@@ -16,7 +16,7 @@ imagenes/bolso-playero-2.jpg
 imagenes/bolso-playero-3.jpg
 
 # Orden
-1
+7
 
 # Descripcion
 Incluye porta mate, yerbera y azucarera, todo haciendo juego.

@@ -14,7 +14,7 @@ imagenes/manos-al-arte.png
 8000
 
 # Orden
-13
+16
 
 # Descripcion
 Una caja que contiene todo lo necesario para pintar y realizar con tus propias manos el dibujo que quieras.

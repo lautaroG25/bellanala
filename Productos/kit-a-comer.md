@@ -14,7 +14,7 @@ imagenes/kit-a-comer.png
 12500
 
 # Orden
-11
+14
 
 # Descripcion
 Contiene todo lo que necesita un niño para comer con su personaje favorito.
