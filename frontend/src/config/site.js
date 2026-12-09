@@ -14,7 +14,7 @@ export const SITE = {
   // Decoración navideña del logo (luces y arbolito). Poné false después de las fiestas.
   navidad: true,
   // Franja azul de arriba. Para quitarla, dejá el texto vacío ('').
-  aviso: 'Regalos de fin de año: confirmá tu pedido antes del 15 de diciembre',
+  aviso: 'Regalos de fin de año: confirmá tu pedido antes del 18 de diciembre',
   productosEnInicio: 8, // cuántos productos se muestran en el inicio antes del botón "ver más"
 }
 
