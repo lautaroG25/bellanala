@@ -8,7 +8,7 @@ Bolsas
 Bolso playero con porta mate, yerbera y azucarera haciendo juego.
 
 # Precio
-10000
+18000
 
 # Imagenes
 imagenes/bolso-playero-1.jpg
