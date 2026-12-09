@@ -9,7 +9,6 @@ import Gallery from '../molecules/Gallery.jsx'
 import SizePicker from '../molecules/SizePicker.jsx'
 import { linkChat, mensajeProducto } from '../../content/chat.js'
 import { registrarConversionWhatsApp } from '../../content/seguimiento.js'
-import { SITE } from '../../config/site.js'
 
 // Ficha del producto: imágenes, texto, precio, tallas (si usa) y "Hacer pedido" -> chat con el mensaje listo.
 export default function ProductDetail({ producto, previa = false }) {
@@ -37,7 +36,7 @@ export default function ProductDetail({ producto, previa = false }) {
             <Icon name="chat" size={22} /> Hacer pedido
           </Button>
           <p className="text text--muted">
-            Se abre el chat con {SITE.duena} con el mensaje ya escrito
+            Hablá con nosotros y armemos tu pedido
             {usaTallas && !talla ? '. Elegí una talla para incluirla.' : '.'}
           </p>
         </div>
