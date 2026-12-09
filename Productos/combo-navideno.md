@@ -8,6 +8,7 @@ Navidad
 2 gorros, 2 botas y 2 bolsas para regalos, todo personalizado.
 
 # Imagenes
+imagenes/combo-navideno-collage.jpg
 imagenes/gorras-de-navidad.jpeg
 imagenes/botas-de-navidad.jpeg
 imagenes/bolsas-para-regalos.jpeg
