@@ -14,7 +14,7 @@ imagenes/gorras-de-navidad.jpeg
 1 gorro = 8500, 2 gorros = 15000
 
 # Orden
-4
+7
 
 # Descripcion
 Gorros personalizados realizados en **felpa** y **peluche blanco**, con tu nombre bordado.
