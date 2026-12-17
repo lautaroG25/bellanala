@@ -412,3 +412,7 @@ section[id] { scroll-margin-top: 4.5rem; }
 .probador__col .probador__vista { align-self: stretch; }
 .probador__modelos { display: flex; gap: .5rem; flex-wrap: wrap; }
 .detail__botones { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* Botón llamativo para subir fotos */
+.btn--vivid { padding: .5625rem 1.875rem; font-size: .984rem; background: #e8366d; color: #fff; box-shadow: 0 6px 16px rgba(232, 54, 109, .35); }
+.btn--vivid:hover { background: #d12a5f; }

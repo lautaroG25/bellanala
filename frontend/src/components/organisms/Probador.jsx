@@ -300,7 +300,7 @@ export default function Probador({ mostrarColores = true, modeloInicial = 'remer
           ))}
         </div>
         <label className="probador__subir">
-          <span className="btn btn--pink">{disenos.length ? 'Agregar más fotos' : 'Subir fotos'}</span>
+          <span className="btn btn--vivid">{disenos.length ? 'Agregar más fotos' : 'Subir fotos'}</span>
           <input type="file" accept="image/*" multiple onChange={elegirFotos} />
         </label>
         <p className="probador__nota">Tus fotos no se suben a ningún servidor: se quedan en tu computadora.</p>
