@@ -37,14 +37,12 @@ export default function ProductDetail({ producto, previa = false }) {
             <Icon name="chat" size={22} /> Hacer pedido
           </Button>
           {producto.id === 'bolsa-tote-bag' && !previa && <Button to="/probador?modelo=totebag" color="white" size="lg">Probador</Button>}
+          {producto.id === 'sublimacion' && !previa && <Button to="/probador?modelo=remera" color="white" size="lg">Probador</Button>}
           </div>
           <p className="text text--muted">
             Hablá con nosotros y armemos tu pedido
             {usaTallas && !talla ? '. Elegí una talla para incluirla.' : '.'}
           </p>
-          {producto.id === 'sublimacion' && !previa && (
-            <p className="probador-link"><Link to="/probador">Usá nuestro probador acá</Link></p>
-          )}
         </div>
       </div>
     </article>
