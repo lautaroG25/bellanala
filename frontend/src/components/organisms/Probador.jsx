@@ -28,8 +28,8 @@ const FONDOS = [
 ]
 // Modelos sobre los que se prueba el diseño. Para sumar otro: su silueta, su mapa de sombras y su zona de estampado.
 const MODELOS = {
-  remera: { nombre: 'Remera', forma: REMERA, cuello: CUELLO, zona: ZONA, sombras },
-  totebag: { nombre: 'Tote bag', forma: TOTEBAG, cuello: null, zona: ZONA_TOTEBAG, sombras: sombrasTotebag },
+  remera: { nombre: 'Remera', forma: REMERA, cuello: CUELLO, zona: ZONA, caja: { cx: 300, cy: 320, ancho: 510, alto: 560 }, sombras },
+  totebag: { nombre: 'Tote bag', forma: TOTEBAG, cuello: null, zona: ZONA_TOTEBAG, caja: { cx: 300, cy: 325, ancho: 314, alto: 570 }, sombras: sombrasTotebag },
 }
 const ESCALA_CON_FONDO = 0.6 // con un fondo de imagen la remera se achica para que se vea la escena
 const MAX_FOTOS = 12 // cantidad máxima de fotos a la vez
@@ -211,6 +211,17 @@ export default function Probador({ mostrarColores = true, modeloInicial = 'remer
   }
 
   // Tamaño real de cada foto dentro de la zona de estampado (conserva la proporción).
+  // Tamaño máximo: la foto cubre toda la prenda (la "caja" es el rectángulo que la contiene).
+  const escalaMax = (d) => {
+    const ajuste = Math.min(M.zona.ancho / d.nw, M.zona.alto / d.nh)
+    return Math.max(1, Math.max(M.caja.ancho / d.nw, M.caja.alto / d.nh) / ajuste)
+  }
+  const cambiarTamano = (d, valor) => {
+    const escala = Math.min(valor, escalaMax(d))
+    // al llegar al máximo la foto se centra en toda la prenda, para que la cubra entera
+    if (escala >= escalaMax(d) - 0.005) cambiar(d.id, { escala, x: M.caja.cx - M.zona.cx, y: M.caja.cy - M.zona.cy })
+    else cambiar(d.id, { escala })
+  }
   const medidas = (d) => {
     const k = Math.min(M.zona.ancho / d.nw, M.zona.alto / d.nh) * d.escala
     const w = d.nw * k
@@ -312,7 +323,7 @@ export default function Probador({ mostrarColores = true, modeloInicial = 'remer
               <>
                 <label className="probador__campo">
                   <span>Tamaño</span>
-                  <input type="range" min="0.2" max="2" step="0.05" value={actual.escala} onChange={(e) => cambiar(actual.id, { escala: Number(e.target.value) })} />
+                  <input type="range" min="0.2" max={escalaMax(actual)} step="0.01" value={Math.min(actual.escala, escalaMax(actual))} onChange={(e) => cambiarTamano(actual, Number(e.target.value))} />
                 </label>
                 <p className="probador__nota">Arrastrá una foto sobre la remera para moverla.</p>
                 <Button size="sm" onClick={() => cambiar(actual.id, { x: 0, y: 0, escala: 1 })}>Centrar</Button>
