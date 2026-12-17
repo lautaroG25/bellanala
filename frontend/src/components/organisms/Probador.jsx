@@ -66,6 +66,7 @@ export default function Probador({ mostrarColores = true, modeloInicial = 'remer
   const [disenos, setDisenos] = useState([]) // cada foto: { id, nombre, src, nw, nh, escala, x, y }
   const [sel, setSel] = useState(null) // id de la foto seleccionada
   const [error, setError] = useState('')
+  const [resultado, setResultado] = useState(null) // imagen final para "Ver resultado final"
   const [remera, setRemera] = useState(INICIAL.remera)
   const [fondoId, setFondoId] = useState('blanco')
   const [fondoImg, setFondoImg] = useState(null) // imagen de fondo elegida, ya descargada
@@ -189,7 +190,8 @@ export default function Probador({ mostrarColores = true, modeloInicial = 'remer
   }
   const soltar = () => { arrastre.current = null }
 
-  const descargar = () => {
+  // Arma la imagen final (sin el recuadro de selección) y se la entrega a "alTerminar" como canvas.
+  const generarImagen = (alTerminar) => {
     const copia = svgRef.current.cloneNode(true)
     copia.querySelectorAll('.probador__sel').forEach((n) => n.remove()) // el recuadro de selección no va en la imagen
     const xml = new XMLSerializer().serializeToString(copia)
@@ -199,16 +201,27 @@ export default function Probador({ mostrarColores = true, modeloInicial = 'remer
       canvas.width = 1200
       canvas.height = Math.round((1200 * ALTO) / ANCHO)
       canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height)
+      alTerminar(canvas)
+    }
+    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(xml)}`
+  }
+  const descargar = () =>
+    generarImagen((canvas) =>
       canvas.toBlob((blob) => {
         const a = document.createElement('a')
         a.href = URL.createObjectURL(blob)
         a.download = 'mi-diseno-bellanala.png'
         a.click()
         setTimeout(() => URL.revokeObjectURL(a.href), 1000)
-      }, 'image/png')
-    }
-    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(xml)}`
-  }
+      }, 'image/png'),
+    )
+  const verResultado = () => generarImagen((canvas) => setResultado(canvas.toDataURL('image/png')))
+  useEffect(() => {
+    if (!resultado) return undefined
+    const cerrar = (e) => { if (e.key === 'Escape') setResultado(null) }
+    window.addEventListener('keydown', cerrar)
+    return () => window.removeEventListener('keydown', cerrar)
+  }, [resultado])
 
   // Tamaño real de cada foto dentro de la zona de estampado (conserva la proporción).
   // Tamaño máximo: la foto cubre toda la prenda (la "caja" es el rectángulo que la contiene).
@@ -290,7 +303,16 @@ export default function Probador({ mostrarColores = true, modeloInicial = 'remer
         </svg>
         {disenos.length === 0 && <p className="probador__ayuda">Subí una o más fotos o logos para ver cómo quedan.</p>}
       </div>
-      <Button color="dark" onClick={descargar}>Descargar imagen</Button>
+      <div className="probador__acciones">
+        <Button color="white" onClick={verResultado}>Ver resultado final</Button>
+        <Button color="dark" onClick={descargar}>Descargar imagen</Button>
+      </div>
+      {resultado && (
+        <div className="lightbox" role="dialog" aria-modal="true" aria-label="Resultado final" onClick={() => setResultado(null)}>
+          <button type="button" className="lightbox__cerrar" onClick={() => setResultado(null)} aria-label="Cerrar">×</button>
+          <img className="lightbox__img" src={resultado} alt="Resultado final de tu diseño" onClick={(e) => e.stopPropagation()} />
+        </div>
+      )}
       </div>
 
       <div className="probador__panel">
