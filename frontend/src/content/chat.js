@@ -13,7 +13,8 @@ export const mensajeCotizacion = () =>
   `Hola ${SITE.nombre}! Les escribo desde la web.\n\nSoy:\nQué necesito:\nCantidad aprox:\nPara cuándo:`
 
 // Pedido armado desde el probador: la imagen se descarga y la persona la adjunta en el chat.
-// "modelo" es "remera" o "tote bag".
-export const mensajeProbador = (modelo) => `Hola ${SITE.nombre}. Hice un modelo de una ${modelo} ¿Puedo enviartelo?`
+// "modelo" es "remera" o "tote bag"; "color" es el nombre del color principal (si no hay, no se menciona).
+export const mensajeProbador = (modelo, color) =>
+  `Hola ${SITE.nombre}. Hice un modelo de una ${modelo}${color ? ` (color ${color.toLowerCase()})` : ''} ¿Puedo enviartelo?`
 
 export const mensajeFactory = mensajeCotizacion

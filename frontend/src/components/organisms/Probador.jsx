@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import SelectorColor from '../molecules/SelectorColor.jsx'
+import { nombreColor } from '../../content/paletas.js'
 import { linkChat, mensajeProbador } from '../../content/chat.js'
 import { registrarConversionWhatsApp } from '../../content/seguimiento.js'
 import { REMERA, CUELLO, ZONA, ANCHO, ALTO } from '../../content/remera.js'
@@ -236,23 +237,6 @@ export default function Probador({ mostrarColores = true, modeloInicial = 'remer
         setTimeout(() => URL.revokeObjectURL(a.href), 1000)
       }, 'image/png'),
     )
-  // Descarga la imagen y después abre WhatsApp con el mensaje listo (la pestaña se abre ya, en el toque, para que no la bloquee el navegador).
-  const hacerPedido = () => {
-    const chat = window.open('', '_blank')
-    const url = linkChat(mensajeProbador(M.nombre.toLowerCase()))
-    registrarConversionWhatsApp()
-    generarImagen((canvas) =>
-      canvas.toBlob((blob) => {
-        const a = document.createElement('a')
-        a.href = URL.createObjectURL(blob)
-        a.download = 'mi-diseno-bellanala.png'
-        a.click()
-        setTimeout(() => URL.revokeObjectURL(a.href), 1000)
-        // un momento para que arranque la descarga antes de ir a WhatsApp
-        setTimeout(() => { if (chat) chat.location.href = url; else window.location.href = url }, 700)
-      }, 'image/png'),
-    )
-  }
   const verResultado = () => generarImagen((canvas) => setResultado(canvas.toDataURL('image/png')))
   useEffect(() => {
     if (!resultado) return undefined
@@ -345,12 +329,11 @@ export default function Probador({ mostrarColores = true, modeloInicial = 'remer
             <path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" />
           </svg>
         </button>
-        {disenos.length === 0 && <p className="probador__ayuda">Subí una o más fotos o logos para ver cómo quedan.</p>}
       </div>
       </div>
       <div className="probador__acciones">
         <Button color="dark" onClick={descargar}>Descargar imagen</Button>
-        <Button color="pink" onClick={hacerPedido}>Hacer pedido</Button>
+        <Button href={linkChat(mensajeProbador(M.nombre.toLowerCase(), nombreColor(remera.color)))} color="pink" onClick={registrarConversionWhatsApp}>Hacer pedido</Button>
       </div>
       {resultado && (
         <div className="lightbox" role="dialog" aria-modal="true" aria-label="Resultado final" onClick={() => setResultado(null)}>

@@ -87,3 +87,9 @@ export const PALETAS = [
 
 // Busca la paleta que contiene un color (para abrir el selector en la paleta correcta).
 export const paletaDe = (hex) => PALETAS.find((p) => p.colores.some((c) => c.hex === hex))?.id ?? PALETAS[0].id
+
+// Nombre del color de la lista, o null si el tono no coincide exactamente con ninguno. Se usa en el mensaje del pedido.
+export const nombreColor = (hex) => {
+  const color = PALETAS.flatMap((p) => p.colores).find((c) => c.hex.toLowerCase() === String(hex).toLowerCase())
+  return color ? color.nombre : null
+}
