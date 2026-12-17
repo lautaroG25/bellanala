@@ -1,0 +1,5 @@
+Respaldo de la remera DIBUJADA (vector, con degradados), por si se quiere volver a ella.
+- remera-dibujada.js: silueta, cuello y zona de fotos (reemplaza a content/remera.js).
+- Probador-con-remera-dibujada.jsx.txt: copia completa del probador con esa remera
+  (usa degradados SVG en vez de la imagen de sombras). Para volver: copiar su contenido
+  a components/organisms/Probador.jsx y remera-dibujada.js a content/remera.js.

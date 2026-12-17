@@ -27,6 +27,7 @@ export default function ProductDetail({ producto, previa = false }) {
           <Price valor={elegido ?? producto.precio} desde={elegido == null && producto.precioDesde} large />
           <Markdown>{producto.descripcion || producto.resumen}</Markdown>
           {usaTallas && <SizePicker tallas={producto.tallas} valor={talla} onChange={setTalla} precios={precios} />}
+          <div className="detail__botones">
           <Button
             href={linkChat(mensajeProducto(producto.nombre, talla))}
             color="pink"
@@ -35,10 +36,15 @@ export default function ProductDetail({ producto, previa = false }) {
           >
             <Icon name="chat" size={22} /> Hacer pedido
           </Button>
+          {producto.id === 'bolsa-tote-bag' && !previa && <Button to="/probador?modelo=totebag" color="white" size="lg">Probador</Button>}
+          </div>
           <p className="text text--muted">
             Hablá con nosotros y armemos tu pedido
             {usaTallas && !talla ? '. Elegí una talla para incluirla.' : '.'}
           </p>
+          {producto.id === 'sublimacion' && !previa && (
+            <p className="probador-link"><Link to="/probador">Usá nuestro probador acá</Link></p>
+          )}
         </div>
       </div>
     </article>

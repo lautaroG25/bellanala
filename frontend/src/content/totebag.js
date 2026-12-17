@@ -1,0 +1,6 @@
+// Silueta de la tote bag, en unidades del dibujo SVG del probador (600 x 650).
+// Sale de la imagen de sombras; con esta forma se recortan color, tela, fotos y sombras.
+// Tiene dos trazos: el contorno exterior y el hueco entre el asa y la bolsa (se rellena con fill-rule evenodd).
+export const TOTEBAG = 'M335 45 L313 40 L303 40 L280 43 L268 48 L243 60 L237 65 L229 72 L220 85 L217 96 L215 105 L211 175 L210 245 L191 246 L151 244 L147 246 L146 251 L146 282 L147 292 L145 299 L144 308 L144 364 L143 392 L144 484 L145 514 L145 570 L148 593 L152 605 L156 608 L163 609 L354 607 L413 608 L446 605 L448 603 L450 599 L452 586 L454 565 L454 463 L456 396 L456 357 L454 285 L455 258 L454 246 L444 246 L442 245 L406 245 L393 244 L393 227 L392 215 L380 157 L374 135 L369 102 L364 80 L358 66 L351 56 L343 49 Z M322 55 L328 58 L335 66 L339 73 L342 84 L347 117 L353 143 L369 244 L237 245 L235 244 L237 153 L239 107 L242 73 L245 70 L254 65 L282 55 L308 51 L312 51 Z'
+// Zona de la bolsa donde se acomodan las fotos
+export const ZONA_TOTEBAG = { cx: 300, cy: 427, ancho: 250, alto: 264 }

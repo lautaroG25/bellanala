@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import Heading from '../atoms/Heading.jsx'
 import Button from '../atoms/Button.jsx'
 import Image from '../atoms/Image.jsx'
@@ -21,6 +22,7 @@ export default function PortadaSection() {
             <Button to="/#categorias" color="dark" size="lg">Quiero para mi empresa</Button>
             <Button to="/#productos" color="white" size="lg">Quiero para mí o regalar</Button>
           </div>
+          <p className="probador-link"><Link to="/probador">Usá nuestro probador acá</Link></p>
         </div>
         <div className="portada__foto">
           {foto && <Image src={foto} alt="Bolso playero y set matero sobre la arena de la playa" />}

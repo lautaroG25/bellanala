@@ -31,9 +31,12 @@ export default function FactorySection() {
           </ol>
         )}
         {despues && <div className="factory__nota"><Markdown>{despues}</Markdown></div>}
-        <Button href={linkChat(mensajeFactory())} color="dark" size="lg" onClick={registrarConversionWhatsApp}>
-          {p.boton || `Hablar con ${SITE.duena}`}
-        </Button>
+        <div className="factory__botones">
+          <Button href={linkChat(mensajeFactory())} color="dark" size="lg" onClick={registrarConversionWhatsApp}>
+            {p.boton || `Hablar con ${SITE.duena}`}
+          </Button>
+          <Button to="/probador" color="white" size="lg">Probador</Button>
+        </div>
       </div>
     </section>
   )

@@ -19,6 +19,7 @@ export default function NavBar({ abierto = false }) {
       />
       <NavItem to="/#categorias">Bellanala Factory</NavItem>
       <NavItem to="/#quienes-somos">¿Quiénes somos?</NavItem>
+      <NavItem to="/probador" activo={pathname === '/probador'}>Probador</NavItem>
       <Button href={linkChat(mensajeCotizacion())} color="yellow" onClick={registrarConversionWhatsApp}>
         Escribinos
       </Button>
