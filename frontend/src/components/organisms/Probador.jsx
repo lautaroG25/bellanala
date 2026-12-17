@@ -74,6 +74,9 @@ export default function Probador({ mostrarColores = true, modeloInicial = 'remer
   const [tela, setTela] = useState('algodon')
   const [telaImg, setTelaImg] = useState(null) // imagen de la tela elegida, ya descargada
   const svgRef = useRef(null)
+  const marcoRef = useRef(null)
+  const [flotante, setFlotante] = useState(false) // en el celular, al bajar, la muestra queda flotando arriba a la derecha
+  const [altoMarco, setAltoMarco] = useState(0)
   const grupoRef = useRef(null)
   const arrastre = useRef(null)
   const contador = useRef(0)
@@ -168,6 +171,18 @@ export default function Probador({ mostrarColores = true, modeloInicial = 'remer
     cargar().then((m) => { if (vigente) setFondoImg(m.default) })
     return () => { vigente = false }
   }, [fondoId, fondoPropio])
+  useEffect(() => {
+    const marco = marcoRef.current
+    if (!marco || typeof IntersectionObserver === 'undefined') return undefined
+    const obs = new IntersectionObserver(([e]) => {
+      const pasada = !e.isIntersecting && e.boundingClientRect.top < 0 // se bajó más allá de la muestra
+      if (pasada) setAltoMarco((h) => h || marco.getBoundingClientRect().height)
+      setFlotante(pasada)
+    })
+    obs.observe(marco)
+    return () => obs.disconnect()
+  }, [])
+  const subirALaMuestra = () => marcoRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   const actual = disenos.find((x) => x.id === sel) ?? null
 
   const aUnidades = (e) => {
@@ -245,7 +260,8 @@ export default function Probador({ mostrarColores = true, modeloInicial = 'remer
   return (
     <div className="probador">
       <div className="probador__col">
-      <div className="probador__vista">
+      <div ref={marcoRef} className="probador__marco" style={flotante && altoMarco ? { height: altoMarco } : undefined}>
+      <div className={`probador__vista ${flotante ? 'probador__vista--flotante' : ''}`.trim()} onClick={flotante ? subirALaMuestra : undefined}>
         <svg ref={svgRef} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${ANCHO} ${ALTO}`} width={ANCHO} height={ALTO} role="img" aria-label="Vista previa de tu diseño sobre la remera">
           <defs>
             <PatronTextura id="tx-remera" textura={remera.textura} color={remera.colorTextura} />
@@ -302,6 +318,7 @@ export default function Probador({ mostrarColores = true, modeloInicial = 'remer
           </g>
         </svg>
         {disenos.length === 0 && <p className="probador__ayuda">Subí una o más fotos o logos para ver cómo quedan.</p>}
+      </div>
       </div>
       <div className="probador__acciones">
         <Button color="white" onClick={verResultado}>Ver resultado final</Button>

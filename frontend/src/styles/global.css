@@ -417,3 +417,10 @@ section[id] { scroll-margin-top: 4.5rem; }
 .btn--vivid { padding: .5625rem 1.875rem; font-size: .984rem; background: #e8366d; color: #fff; box-shadow: 0 6px 16px rgba(232, 54, 109, .35); }
 .btn--vivid:hover { background: #d12a5f; }
 .probador__acciones { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
+
+/* En el celular, al bajar, la muestra queda flotando arriba a la derecha (toca para volver a ella) */
+@media (max-width: 860px) {
+  .probador__vista--flotante { position: fixed; top: 4.6rem; right: .6rem; z-index: 35; width: 34vw; border-radius: 14px; box-shadow: 0 8px 22px rgba(0, 0, 0, .3); cursor: pointer; }
+  .probador__vista--flotante svg { pointer-events: none; }
+  .probador__vista--flotante .probador__ayuda { display: none; }
+}
