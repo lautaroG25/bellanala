@@ -424,3 +424,7 @@ section[id] { scroll-margin-top: 4.5rem; }
   .probador__vista--flotante svg { pointer-events: none; }
   .probador__vista--flotante .probador__ayuda { display: none; }
 }
+
+/* El marco conserva su ancho y alto aunque la muestra salga a flotar (si no, se achicaba y titilaba) */
+.probador__marco { align-self: stretch; width: 100%; }
+@media (max-width: 860px) { .probador__vista--flotante { transform: translateZ(0); will-change: transform; } }

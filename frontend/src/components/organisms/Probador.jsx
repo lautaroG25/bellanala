@@ -174,11 +174,15 @@ export default function Probador({ mostrarColores = true, modeloInicial = 'remer
   useEffect(() => {
     const marco = marcoRef.current
     if (!marco || typeof IntersectionObserver === 'undefined') return undefined
+    let flota = false
     const obs = new IntersectionObserver(([e]) => {
-      const pasada = !e.isIntersecting && e.boundingClientRect.top < 0 // se bajó más allá de la muestra
-      if (pasada) setAltoMarco((h) => h || marco.getBoundingClientRect().height)
-      setFlotante(pasada)
-    })
+      const abajo = e.boundingClientRect.top < 0 // se bajó más allá del comienzo de la muestra
+      // Histéresis: flota cuando queda a la vista el 40% o menos y vuelve a su lugar recién al verse el 55%,
+      // así no titila cuando el dedo se queda justo en el límite.
+      flota = flota ? abajo && e.intersectionRatio < 0.55 : abajo && e.intersectionRatio <= 0.4
+      if (flota) setAltoMarco((h) => h || marco.getBoundingClientRect().height)
+      setFlotante(flota)
+    }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) })
     obs.observe(marco)
     return () => obs.disconnect()
   }, [])
