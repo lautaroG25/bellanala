@@ -428,3 +428,8 @@ section[id] { scroll-margin-top: 4.5rem; }
 /* El marco conserva su ancho y alto aunque la muestra salga a flotar (si no, se achicaba y titilaba) */
 .probador__marco { align-self: stretch; width: 100%; }
 @media (max-width: 860px) { .probador__vista--flotante { transform: translateZ(0); will-change: transform; } }
+
+/* Botón "ver resultado final": ícono de expandir arriba a la derecha de la remera */
+.probador__expandir { position: absolute; top: .75rem; right: .75rem; z-index: 2; display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); color: #2f4267; box-shadow: var(--shadow); cursor: pointer; line-height: 0; }
+.probador__expandir:hover { background: #fff; }
+.probador__vista--flotante .probador__expandir { display: none; }
