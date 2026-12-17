@@ -109,7 +109,7 @@ export default function Probador({ mostrarColores = true, modeloInicial = 'remer
         const { src, nw, nh } = await leer(archivo)
         const n = disenos.length + nuevas.length
         contador.current += 1
-        nuevas.push({ id: contador.current, nombre: archivo.name, src, nw, nh, escala: 1, x: (n % 5) * 18, y: (n % 5) * 18 })
+        nuevas.push({ id: contador.current, nombre: archivo.name, src, nw, nh, escala: 1, giro: 0, x: (n % 5) * 18, y: (n % 5) * 18 })
       } catch {
         setError(`No se pudo leer ${archivo.name}.`)
       }
@@ -266,6 +266,7 @@ export default function Probador({ mostrarColores = true, modeloInicial = 'remer
                   width={m.w}
                   height={m.h}
                   className="probador__foto"
+                  transform={`rotate(${d.giro ?? 0} ${m.x + m.w / 2} ${m.y + m.h / 2})`}
                   onPointerDown={(e) => empezar(e, d)}
                   onPointerMove={mover}
                   onPointerUp={soltar}
@@ -283,7 +284,7 @@ export default function Probador({ mostrarColores = true, modeloInicial = 'remer
           <path d={M.forma} fillRule="evenodd" fill="none" stroke="#000" strokeOpacity=".22" strokeWidth="2" pointerEvents="none" />
           {actual && (() => {
             const m = medidas(actual)
-            return <rect className="probador__sel" x={m.x} y={m.y} width={m.w} height={m.h} fill="none" stroke="#2f4267" strokeWidth="2" strokeDasharray="6 4" pointerEvents="none" />
+            return <rect className="probador__sel" transform={`rotate(${actual.giro ?? 0} ${m.x + m.w / 2} ${m.y + m.h / 2})`} x={m.x} y={m.y} width={m.w} height={m.h} fill="none" stroke="#2f4267" strokeWidth="2" strokeDasharray="6 4" pointerEvents="none" />
           })()}
           </g>
         </svg>
@@ -322,11 +323,19 @@ export default function Probador({ mostrarColores = true, modeloInicial = 'remer
             {actual && (
               <>
                 <label className="probador__campo">
-                  <span>Tamaño</span>
+                  <span>Tamaño ({Math.round(Math.min(actual.escala, escalaMax(actual)) * 100)}%)</span>
                   <input type="range" min="0.2" max={escalaMax(actual)} step="0.01" value={Math.min(actual.escala, escalaMax(actual))} onChange={(e) => cambiarTamano(actual, Number(e.target.value))} />
                 </label>
+                <label className="probador__campo">
+                  <span>Girar ({Math.round(actual.giro ?? 0)}°)</span>
+                  <input type="range" min="-180" max="180" step="1" value={actual.giro ?? 0} onChange={(e) => cambiar(actual.id, { giro: Number(e.target.value) })} />
+                </label>
+                <div className="probador__modelos">
+                  <Button size="sm" color="white" onClick={() => cambiar(actual.id, { giro: (((actual.giro ?? 0) - 90 + 540) % 360) - 180 })}>↺ 90°</Button>
+                  <Button size="sm" color="white" onClick={() => cambiar(actual.id, { giro: (((actual.giro ?? 0) + 90 + 540) % 360) - 180 })}>↻ 90°</Button>
+                </div>
                 <p className="probador__nota">Arrastrá una foto sobre la remera para moverla.</p>
-                <Button size="sm" onClick={() => cambiar(actual.id, { x: 0, y: 0, escala: 1 })}>Centrar</Button>
+                <Button size="sm" onClick={() => cambiar(actual.id, { x: 0, y: 0, escala: 1, giro: 0 })}>Centrar</Button>
               </>
             )}
           </fieldset>
